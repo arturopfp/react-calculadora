@@ -1,0 +1,91 @@
+/* Importar una fuente para un look más limpio */
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap');
+
+/* Estilos base */
+body {
+  background-color: #f0f2f5;
+  font-family: 'Roboto', sans-serif;
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+/* --- Contenedor Principal de la Calculadora --- */
+.calculator {
+  width: 100%;
+  max-width: 320px;
+  background-color: #1c1c1c; /* Un fondo oscuro tipo iOS */
+  border-radius: 30px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  padding: 20px;
+  overflow: hidden;
+}
+
+/* --- Pantalla (Display) --- */
+.display {
+  background-color: #1c1c1c;
+  color: #ffffff;
+  font-size: 3.5rem; /* Tamaño de fuente grande */
+  font-weight: 400;
+  text-align: right;
+  padding: 20px 10px;
+  min-height: 60px;
+  word-wrap: break-word; /* Evita que los números se salgan */
+  word-break: break-all;
+}
+
+/* --- Panel de Botones --- */
+.button-panel {
+  display: grid;
+  /* Creamos una cuadrícula de 4 columnas de igual tamaño */
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px; /* Espacio entre los botones */
+}
+
+/* --- Estilo General de los Botones --- */
+.button {
+  height: 65px;
+  border-radius: 50%; /* Botones redondos */
+  border: none;
+  font-size: 1.5rem;
+  font-weight: 500;
+  color: #ffffff;
+  background-color: #505050;
+  cursor: pointer;
+  transition: background-color 0.1s ease;
+}
+
+.button:hover {
+  background-color: #6c6c6c;
+}
+
+.button:active {
+  background-color: #888888;
+}
+
+/* --- Estilos para Botones Específicos --- */
+
+/* Botones de función (AC, +/-, %) */
+.button.function {
+  background-color: #d4d4d2;
+  color: #1c1c1c;
+}
+.button.function:hover { background-color: #e7e7e6; }
+.button.function:active { background-color: #ffffff; }
+
+/* Botones de operador (+, -, *, /, =) */
+.button.operator {
+  background-color: #ff9500; /* Naranja icónico */
+}
+.button.operator:hover { background-color: #ffab3e; }
+.button.operator:active { background-color: #ffc97f; }
+
+/* El botón '0' debe ocupar dos columnas */
+.button.zero {
+  grid-column: span 2;
+  border-radius: 40px; /* Hacemos que sea más ovalado */
+  justify-content: flex-start; /* Alineamos el texto a la izquierda */
+  padding-left: 25px;
+}
